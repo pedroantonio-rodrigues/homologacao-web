@@ -7,6 +7,16 @@ const apiClient = axios.create({
     }
 });
 
+// Limite aceito pela API nas observações
+export const OBSERVATION_MAX_LENGTH = 255;
+
+// Monta o texto exibido a partir do erro da API: { message, fields: [{ field, message }] }
+export const getApiErrorMessage = (err, fallback) => {
+    const data = err.response?.data;
+    const fields = (data?.fields ?? []).map(({ field, message }) => `${field}: ${message}`);
+    return [data?.message || fallback, ...fields].join('\n');
+};
+
 // --- PartnerEmployee Endpoints ---
 
 export const getPendingEmployees = () => {
@@ -24,12 +34,7 @@ export const updateEmployeeStatus = (id, status, observation) => {
 // --- Document Endpoints ---
 
 export const updateDocumentStatus = (id, status, observation) => {
-    const params = new URLSearchParams();
-    params.append('status', status);
-    if (observation) {
-        params.append('observation', observation);
-    }
-    return apiClient.patch(`/documents/${id}/status?${params.toString()}`);
+    return apiClient.patch(`/documents/${id}/status`, { status, observation });
 };
 
 export const downloadDocument = (id) => {

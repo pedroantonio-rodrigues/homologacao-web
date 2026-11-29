@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { getPendingEmployees, getEmployeeById } from './api';
+import { getPendingEmployees, getEmployeeById, getApiErrorMessage } from './api';
 import './index.css';
 import EmployeeDetails from './EmployeeDetails';
 
@@ -18,7 +18,7 @@ function App() {
       })
       .catch(err => {
         console.error("Erro ao buscar funcionários pendentes:", err);
-        setError("Não foi possível carregar os dados dos funcionários. Verifique se a API está em execução.");
+        setError(getApiErrorMessage(err, "Não foi possível carregar os dados dos funcionários. Verifique se a API está em execução."));
         setPendingEmployees([]);
       })
       .finally(() => {
@@ -39,7 +39,7 @@ function App() {
       })
       .catch(err => {
         console.error(`Erro ao buscar funcionário ${employeeId}:`, err);
-        setError("Não foi possível carregar os detalhes do funcionário.");
+        setError(getApiErrorMessage(err, "Não foi possível carregar os detalhes do funcionário."));
         setSelectedEmployee(null);
       })
       .finally(() => {
@@ -55,7 +55,7 @@ function App() {
   return (
     <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-8">Painel de Homologação</h1>
-      {error && <p className="text-red-500 bg-red-100 p-3 rounded-md">{error}</p>}
+      {error && <p role="alert" className="text-red-500 bg-red-100 p-3 rounded-md whitespace-pre-line">{error}</p>}
 
       {selectedEmployee ? (
         <EmployeeDetails 
