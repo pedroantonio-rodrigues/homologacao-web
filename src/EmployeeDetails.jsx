@@ -102,8 +102,8 @@ function EmployeeDetails({ employee, onBack, onRefresh }) {
                                             </div>
                                             <div className="flex items-center space-x-2 flex-shrink-0">
                                                 <a href={downloadDocument(doc.id)} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-md font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors">Visualizar</a>
-                                                <button onClick={() => handleDocumentStatusUpdate(doc.id, 'VALID', 'Documento Aprovado')} disabled={loading || doc.status === 'VALID'} className="px-3 py-1.5 rounded-md font-semibold text-sm text-white bg-green-600 hover:bg-green-700 transition-colors disabled:bg-gray-300">Aprovar</button>
-                                                <button onClick={() => openRejection(doc.id)} disabled={loading || doc.status === 'REJECTED' || rejection?.docId === doc.id} className="px-3 py-1.5 rounded-md font-semibold text-sm text-white bg-red-600 hover:bg-red-700 transition-colors disabled:bg-gray-300">Rejeitar</button>
+                                                <button onClick={() => handleDocumentStatusUpdate(doc.id, 'VALID', 'Documento Aprovado')} disabled={loading || doc.status !== 'UNDER_REVIEW'} className="px-3 py-1.5 rounded-md font-semibold text-sm text-white bg-green-600 hover:bg-green-700 transition-colors disabled:bg-gray-300">Aprovar</button>
+                                                <button onClick={() => openRejection(doc.id)} disabled={loading || !['UNDER_REVIEW', 'VALID'].includes(doc.status) || rejection?.docId === doc.id} className="px-3 py-1.5 rounded-md font-semibold text-sm text-white bg-red-600 hover:bg-red-700 transition-colors disabled:bg-gray-300">Rejeitar</button>
                                             </div>
                                         </div>
                                         {rejection?.docId === doc.id && (
