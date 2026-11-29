@@ -12,8 +12,10 @@ body {
 }
 
 .status-VALID { @apply bg-green-500; }
-.status-INVALID { @apply bg-red-500; }
+.status-REJECTED { @apply bg-red-500; }
+.status-EXPIRED { @apply bg-orange-500; }
 .status-UNDER_REVIEW { @apply bg-yellow-500 text-gray-800; }
 .status-PENDING_DOCUMENTS { @apply bg-cyan-500; }
 .status-HOMOLOGATED { @apply bg-blue-500; }
 .status-ACTIVE { @apply bg-green-600; }
+.status-INACTIVE { @apply bg-gray-500; }
