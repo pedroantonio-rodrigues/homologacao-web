@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+.status-badge {
+  @apply inline-block px-2 py-0.5 text-xs font-semibold leading-none text-white rounded-full lowercase;
+}
+
+.status-VALID { @apply bg-green-500; }
+.status-INVALID { @apply bg-red-500; }
+.status-UNDER_REVIEW { @apply bg-yellow-500 text-gray-800; }
+.status-PENDING_DOCUMENTS { @apply bg-cyan-500; }
+.status-HOMOLOGATED { @apply bg-blue-500; }
+.status-ACTIVE { @apply bg-green-600; }
